@@ -253,7 +253,7 @@ keeping the full suite network-free.
 **1. Clone and install**
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/gzurlo/etf-portfolio-risk-analytics.git
 cd etf-portfolio-risk-analytics
 python -m venv venv
 source venv/bin/activate      # Windows: venv\Scripts\activate
