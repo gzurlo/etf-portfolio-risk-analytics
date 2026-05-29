@@ -1,0 +1,12 @@
+yfinance
+pandas-datareader
+pandas
+numpy
+pyarrow
+matplotlib
+seaborn
+scipy
+pytest
+pytest-cov
+jupyter
+ipykernel
