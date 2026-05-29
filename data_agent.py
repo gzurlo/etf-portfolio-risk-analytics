@@ -4,12 +4,14 @@ Orchestrates the full data pipeline and returns a ready-to-use data dictionary.
 Typical usage (as a module):
     from data_agent import run
     data = run()
-    prices          = data["prices"]
-    simple_returns  = data["simple_returns"]
-    log_returns     = data["log_returns"]
-    portfolio_returns = data["portfolio_returns"]
-    weights         = data["weights"]
-    source          = data["source"]
+    prices                      = data["prices"]
+    simple_returns              = data["simple_returns"]
+    log_returns                 = data["log_returns"]
+    portfolio_returns           = data["portfolio_returns"]
+    cumulative_returns          = data["cumulative_returns"]
+    portfolio_cumulative_returns = data["portfolio_cumulative_returns"]
+    weights                     = data["weights"]
+    source                      = data["source"]
 """
 from __future__ import annotations
 
@@ -25,6 +27,7 @@ from analytics.pipeline import (
     load_prices,
     save_processed,
 )
+from analytics.risk_metrics import cumulative_returns as _cumulative_returns
 
 
 def run(refresh: bool = False) -> dict:
@@ -39,7 +42,8 @@ def run(refresh: bool = False) -> dict:
     Returns
     -------
     dict with keys:
-        prices, simple_returns, log_returns, portfolio_returns, weights, source
+        prices, simple_returns, log_returns, portfolio_returns,
+        cumulative_returns, portfolio_cumulative_returns, weights, source
     """
     prices, source = load_prices(refresh=refresh)
     simple_returns, log_returns = compute_returns(prices)
@@ -47,12 +51,14 @@ def run(refresh: bool = False) -> dict:
     save_processed(prices, simple_returns, log_returns, portfolio_returns)
 
     return {
-        "prices": prices,
-        "simple_returns": simple_returns,
-        "log_returns": log_returns,
-        "portfolio_returns": portfolio_returns,
-        "weights": config.WEIGHTS,
-        "source": source,
+        "prices":                       prices,
+        "simple_returns":               simple_returns,
+        "log_returns":                  log_returns,
+        "portfolio_returns":            portfolio_returns,
+        "cumulative_returns":           _cumulative_returns(simple_returns),
+        "portfolio_cumulative_returns": _cumulative_returns(portfolio_returns),
+        "weights":                      config.WEIGHTS,
+        "source":                       source,
     }
 
 
